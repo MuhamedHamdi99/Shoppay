@@ -31,6 +31,8 @@ public class RegisterAndLoginController {
 	private UserService userService;
 	@Autowired
 	private UserRepo userRepo;
+	@Autowired
+	private GlobalCart globalCart;
 	
 	@GetMapping("/register")
 	public String OpenRegistert(@ModelAttribute("user") UserDTO userDto){
@@ -51,7 +53,6 @@ public class RegisterAndLoginController {
 	
 	@GetMapping("/login")
 	public String login(){
-		GlobalCart.cart.clear();
 		return "login";
 	}
 	
@@ -62,7 +63,7 @@ public class RegisterAndLoginController {
 		model.addAttribute("user", userDetails);
 		model.addAttribute("categories", categoryServes.findAll());
 		model.addAttribute("products",productServes.FindProduct());
-		model.addAttribute("cartCount",GlobalCart.cart.size());
+		model.addAttribute("cartCount",globalCart.size());
 		return "Shop";
 	}
 	@GetMapping("/adminPage")
