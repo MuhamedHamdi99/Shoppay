@@ -34,7 +34,7 @@ src/main/java/com/global
 ├── Controller     # Admin, customer, cart, and login controllers
 ├── DTO            # Product and user form objects
 ├── Entity         # Category, Products, User
-├── Global         # Shopping cart
+├── Global         # Session-scoped shopping cart
 ├── Repositopy     # Spring Data repositories
 └── Service        # Business logic and user details service
 ```
@@ -53,7 +53,7 @@ src/main/java/com/global
    On Windows PowerShell, use `$env:DB_PASSWORD="your_password"`.
 3. Start the application:
    ```bash
-   ./mvnw spring-boot:run
+   mvn spring-boot:run
    ```
 4. Open http://localhost:8085/register and create an account.
 
