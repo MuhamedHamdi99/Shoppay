@@ -16,11 +16,13 @@ public class CustomerController {
 	CategoryServes categoryServes;
 	@Autowired
 	ProductServes productServes;
+	@Autowired
+	GlobalCart globalCart;
 	
 	
 	@GetMapping({"/homee","/homeee"})
 	public String WelcomPage(Model model) {
-		model.addAttribute("cartCount",GlobalCart.cart.size());
+		model.addAttribute("cartCount",globalCart.size());
 		return "WelocmePage";
 	}
 	
@@ -28,7 +30,7 @@ public class CustomerController {
 	public String ShopPage(Model model) {
 		model.addAttribute("categories", categoryServes.findAll());
 		model.addAttribute("products",productServes.FindProduct());
-		model.addAttribute("cartCount",GlobalCart.cart.size());
+		model.addAttribute("cartCount",globalCart.size());
 
 		return "Shop";
 	}
@@ -37,7 +39,7 @@ public class CustomerController {
 	@GetMapping("/shop/category/{id}")
 	public String ViewProductsWithCategoryId(Model model,@PathVariable Long id) {
 		model.addAttribute("categories", categoryServes.findAll());
-		model.addAttribute("cartCount",GlobalCart.cart.size());
+		model.addAttribute("cartCount",globalCart.size());
 		model.addAttribute("products",productServes.FindProduct_By_CategoryId(id));
 		
 
@@ -48,7 +50,7 @@ public class CustomerController {
 	@GetMapping("/shop/viewproduct/{id}")
 	public String ViewProduct(Model model,@PathVariable Long id) {
 		model.addAttribute("product",productServes.findProduct(id).get());
-		model.addAttribute("cartCount",GlobalCart.cart.size());
+		model.addAttribute("cartCount",globalCart.size());
 
 		return "ViewProduct";
 	}

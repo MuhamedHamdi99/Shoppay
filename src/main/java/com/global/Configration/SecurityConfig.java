@@ -35,7 +35,7 @@ public class SecurityConfig {
 	@Bean 
 	public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
 		httpSecurity.csrf(c -> c.disable())
-		.authorizeHttpRequests(request -> request.requestMatchers("/adminPage").hasAuthority("ADMIN")
+		.authorizeHttpRequests(request -> request.requestMatchers("/adminPage", "/adminPagee", "/admin/**").hasAuthority("ADMIN")
 				.requestMatchers("/userPage").hasAuthority("USER") 
 				.requestMatchers("/register",
 								"/js/**",
